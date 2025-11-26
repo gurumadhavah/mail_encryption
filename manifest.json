@@ -1,0 +1,43 @@
+{
+  "name": "MailEnc-MV3",
+  "description": "Gmail encryption (AES + RSA) without InboxSDK — Manifest V3",
+  "version": "1.0",
+  "manifest_version": 3,
+  "permissions": [
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://mail.google.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": [
+        "crypto.js",
+        "content_script.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "service_worker.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "img/lock.png",
+      "48": "img/lock.png",
+      "128": "img/lock.png"
+    }
+  },
+  "icons": {
+    "128": "img/lock.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["img/lock.png", "img/key.png"],
+      "matches": ["https://mail.google.com/*"]
+    }
+  ]
+}
